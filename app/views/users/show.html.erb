@@ -1,0 +1,20 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @user %>
+<%= @user.name %>, <%= @user.email %>
+<% provide(:title, @user.name) %>
+<div class="row">
+  <aside class="span4">
+    <section>
+      <h1>
+        <%= gravatar_for @user %>
+        <%= @user.name %>
+      </h1>
+    </section>
+  </aside>
+</div>
+<div>
+  <%= link_to "Edit this user", edit_user_path(@user) %> |
+
+  <%= button_to "Destroy this user", @user, method: :destroy %>
+</div>

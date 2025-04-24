@@ -1,0 +1,119 @@
+<% provide(:title, 'Home') %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <img src="logo.png">
+    <title>C&C | Home</title>
+    <meta name="description" content="Описание страницы" />
+    <link rel="icon" href="/img/appicon.png">
+
+  <style>
+    body { margin: center; background: #FFFFF8;}
+    #sidebar, #content { position: absolute; } 
+    #sidebar, #content { overflow: auto; padding: 10px; }
+
+    #header {
+      position: relative;
+      display: block; /* Для старых браузеров */
+      height: 405px; /* Высота шапки */
+      background: #FFFFF8 no-repeat center bottom;
+     image{
+        left:10px;
+      }
+  h1{ 
+    margin:
+        left:500px;
+        font-family: italic;
+        font-size: 28px;
+      }
+  #btn-log {
+    margin:
+                left: 900px;
+    }
+  #logo{
+    position:
+                left: 10px;
+  }
+  #dec1{
+    position:
+                left: 580px;
+  }
+  }
+  
+
+    body{
+        font-family: italic;
+        font-size: 24px;
+        position: absolute;
+        top:100px;
+        left:50px;
+    }
+
+    p{
+        left: 500;
+    }
+
+    button {
+    background: #FFFFF8;
+    font-size: 12px;
+    font-family: italic;
+    line-height: 1.8;
+    appearance: none;
+    box-shadow: none;
+    text-orientation: center;
+    color:black;
+    border: none;
+    }
+
+   button:focus 
+   {
+    outline: none;
+   }
+
+   
+#footer{
+u1{
+position: absolute;
+                left: 750px;
+}
+}
+   </style>
+
+    <script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
+  </head>
+
+<header class="positioned">
+  <img id="lodo" src="logo.png">
+  <h1 href=" link_to "home", "home_path">Creative & Collective</h1> <!--Тут гипертекстовая ссылка-->
+  <img id="dec1" src="dec1.png">
+  <button id="btn-log" href=" link_to "login", "login_path">Аккаунт</button>
+  <hr width="100%" size="2">
+</header>
+
+
+  <body>
+      <div>
+        <p>
+          <p>Ближайшие мероприятия </p>
+          <hr width="100%" size="2">
+        </p>
+      </div>
+  </body>
+
+
+  <footer>
+<small>
+    <a href="">Курсовой проект "Creative and Collective"</a>
+    by DustyBat
+  </small>
+
+    <ul>
+      <li><%= link_to "About", about_path %></li>
+      <li><%= link_to "Contact", contact_path %></li>
+      <li><%= link_to "Help", help_path %></li>
+      <li><a href="">News</a></li>
+    </ul>
+
+  </footer>
+</html>
+

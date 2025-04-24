@@ -1,0 +1,83 @@
+<% provide(:title, 'Login') %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>C&C | Sign in</title>  <!-- подпись в строке адреса-->
+  </head>
+  <style type="text/css">
+    body { margin: 0; background: #ECF5E4;}
+    #sidebar, #content { position: absolute; } 
+    #sidebar, #content { overflow: auto; padding: 10px; }
+
+    #header {
+     height: 80px; /* Высота слоя */
+    }
+
+    body{
+        font-family: italic;
+        font-size: 24px;
+        position: absolute;
+        top:100px;
+        left:50px;
+    }
+
+    p{
+        left: 500;
+    }
+
+    button {
+    display:inline-block;
+    margin: 0 10px 0 0;
+    padding: 5px 20px;
+    font-size: 22px;
+    font-family: italic;
+    line-height: 1.8;
+    appearance: none;
+    box-shadow: none;
+    text-orientation: center;
+    color:white;
+    border: none;
+    }
+
+   button:focus 
+   {
+    outline: none;
+   }
+
+   #btn-log {
+       background-color: #4B9861;
+       text-decoration-color: azure;
+       position: absolute;
+                left: 500px;
+                top: 250px;
+    }
+
+    #btn-can {
+       background-color: #F45F5F ;
+       text-decoration-color: azure;
+       position: absolute;
+                left: 50px;
+                top: 325px;
+    }
+
+    #btn-reg {
+       background-color: #1C5AB7;
+       text-decoration-color: azure;
+       position: absolute;
+                left: 500px;
+                top: 400px;
+    }
+
+   </style>
+   
+  <body>
+    <p>Авторизация</p>
+    <input type="text" name="userlogin" placeholder="Логин">
+    <input type="text" name="userpassword" placeholder="Пароль">
+  </body>
+  
+    <button id="btn-log" name="butlog">Вход</button>
+    <button id="btn-can" name="butcansel">Отмена</button>
+    <button id="btn-reg" name="butreg" href="<%= link_to "reg", reg_path %>" class="btn btn-large btn-primary">Регистрация</button>
+
+</html>

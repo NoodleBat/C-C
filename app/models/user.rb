@@ -1,0 +1,63 @@
+class User < ApplicationRecord::Base
+ attr_accessor :email, :name, :password, :password_confirmation # что сожержит
+ attr_accessor :remember_token
+ before_save { |user| user.email = email.downcase } # перевод почты в н-регистр
+ before_save :create_remember_token
+ attributes :id, :name, :email, :password, :password_confirmation # тоже что содержит, вроде бы этим одна из ошибок починилась
+  validates :name,  presence: true, length: { maximum: 50 } # параметры
+  VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i # допустимые символы...типа база вроде
+  validates :email, presence: true, length: { maximum: 255 },
+              format: { with: VALID_EMAIL_REGEX }, # еще какая то проверк
+              uniqueness: { case_sensitive: false } # это условие уникальности + не чувствительность к нюансам обхода
+  has_secure_password # эээээээээ какая то фича с надежностью паролей хз какойто прям готовый файлик для этого
+  validates :password, presence: true, length: { minimum: 6 }
+  validates :password_confirmation, presence: true
+  def User.digest(string) # эээээ
+    cost = ActiveModel::SecurePassword.min_cost ? BCrypt::Engine::MIN_COST :
+                                                  BCrypt::Engine.cost
+    BCrypt::Password.create(string, cost: cost)
+  end
+  # Returns a random token.
+  def User.new_token
+    SecureRandom.urlsafe_base64
+  end
+
+  # Remembers a user in the database for use in persistent sessions.
+  def remember
+    self.remember_token = User.new_token
+    update_attribute(:remember_digest, User.digest(remember_token))
+  end
+
+  # Returns true if the given token matches the digest.
+  def authenticated?(remember_token)
+    return false if remember_digest.nil?
+    BCrypt::Password.new(remember_digest).is_password?(remember_token)
+  end
+
+  # Forgets a user.
+  def forget
+    update_attribute(:remember_digest, nil)
+  end
+
+  def new
+    @user = User.new
+    User.save
+  end
+
+  has_many :microposts # связка соо к пользователю вроде
+  def initialize(attributes = {})
+  @name  = attributes[:name]
+  @email = attributes[:email]
+  @password = attributes[:password]
+  end
+
+  def formatted_email
+     "#{@name} <#{@email}>"
+  end
+
+  private
+
+  def create_remember_token
+    self.remember_token = SecureRandom.urlsafe_base64
+  end
+end

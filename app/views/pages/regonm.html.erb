@@ -1,0 +1,72 @@
+<% provide(:title, 'regonm') %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>C&C | Registration on meeting</title>  <!-- подпись в строке адреса-->
+  </head>
+  <style type="text/css">
+    body { margin: 0; background:regfon.png;}
+    #sidebar, #content { position: absolute; } 
+    #sidebar, #content { overflow: auto; padding: 10px; }
+
+    #header {
+     height: 80px; /* Высота слоя */
+    }
+
+    body{
+        font-family: italic;
+        font-size: 24px;
+        position: relative;
+        top:100px;
+        left:50px;
+    }
+
+    p{
+        left: 500;
+    }
+
+    button {
+    display:inline-block;
+    margin: 0 10px 0 0;
+    padding: 5px 20px;
+    font-size: 22px;
+    font-family: italic;
+    line-height: 1.8;
+    appearance: none;
+    box-shadow: none;
+    text-orientation: center;
+    color:white;
+    border: none;
+    }
+
+   button:focus 
+   {
+    outline: none;
+   }
+
+   #btn-ok {
+       background-color: #F45F5F;
+        position: absolute;
+                left: 500px;
+                top: 400px;
+    }
+
+   </style>
+   
+  <body>
+    <p>Регистрация</p>
+    <form accept-charset="UTF-8" action="/visitors" class="new_visitor" id="new_visitor" method="post">
+    <p>Фамилия</p>
+    <input id="visitors_lastname" name="visitor[lastname]" size="30" type="text" placeholder="...">
+    <p>Имя</p>
+    <input id="visitors_firstname" name="visitor[firstname]" size="30" type="text" placeholder="..."">
+    <p>Должность</p>
+    <input id="visitors_post" name="visitor[post]" size="30" type="text" placeholder="...">
+    <p>Кампания</p>
+    <input id="visitors_company" name="visitor[company]" size="30" type="text" placeholder="...">
+    <p>Email</p>
+    <input id="visitors_email" name="visitor[email]" size="30" type="text" placeholder="...">
+    </form>
+  </body>
+    <button id="btn-ok" name="butok">Подтвердить</button>
+</html>

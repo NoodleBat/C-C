@@ -1,0 +1,63 @@
+<% provide(:title, 'regonmc') %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>C&C | Congradulations</title>  <!-- подпись в строке адреса-->
+  </head>
+  <style type="text/css">
+    body { margin: 0; background: #f4f5e4;}
+    #sidebar, #content { position: absolute; } 
+    #sidebar, #content { overflow: auto; padding: 10px; }
+
+    #header {
+     height: 80px; /* Высота слоя */
+    }
+
+    body{
+        font-family: italic;
+        font-size: 24px;
+        position: absolute;
+        top:100px;
+        left:50px;
+    }
+
+    p{
+        left: 500;
+    }
+
+    button {
+    display:inline-block;
+    margin: 0 10px 0 0;
+    padding: 5px 20px;
+    font-size: 22px;
+    font-family: italic;
+    line-height: 1.8;
+    appearance: none;
+    box-shadow: none;
+    text-orientation: center;
+    color:white;
+    border: none;
+    }
+
+   button:focus 
+   {
+    outline: none;
+   }
+
+   #btn-spr {
+       background-color: #F45F5F;
+        position: absolute;
+                left: 500px;
+                top: 100px;
+    }
+
+   </style>
+
+       <button id="btn-spr" name="butspr">Посмотреть программу</button>
+
+  <body>
+    <p>Успех</p>
+    <p>Напоминание придет на указанную почту</p>
+  </body>
+    
+</html>

@@ -1,0 +1,92 @@
+<% provide(:title, 'reg') %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>C&C | Sign up</title>  <!-- подпись в строке адреса-->
+  </head>
+  <style type="text/css">
+    body { margin: 0; background: regfon.png ;}
+    #sidebar, #content { position: absolute; } 
+    #sidebar, #content { overflow: auto; padding: 10px; }
+
+    #header {
+     height: 80px; /* Высота слоя */
+    }
+
+    body{
+        font-family: italic;
+        font-size: 24px;
+        position: absolute;
+        top:100px;
+        left:50px;
+    }
+
+    p{
+        left: 500;
+    }
+
+    button {
+    display:inline-block;
+    margin: 0 10px 0 0;
+    padding: 5px 20px;
+    font-size: 22px;
+    font-family: italic;
+    line-height: 1.8;
+    appearance: none;
+    box-shadow: none;
+    text-orientation: center;
+    color:white;
+    border: none;
+    }
+
+   button:focus 
+   {
+    outline: none;
+   }
+
+   #btn-log {
+       background-color: #4B9861;
+       text-decoration-color: azure;
+        position: absolute;
+                left: 500px;
+                top: 400px;
+    }
+
+    #btn-can {
+       background-color: #F45F5F ;
+       text-decoration-color: azure;
+       position: absolute;
+                left: 50px;
+                top: 325px;
+    }
+
+    #btn-scode {
+       background-color: #1C5AB7;
+       text-decoration-color: azure;
+    }
+
+   </style>
+
+    
+<form accept-charset="UTF-8" action="/users" class="new_user"
+      id="new_user" method="post">
+
+  <input id="user_name" name="user[name]" size="30" type="text" placeholder="Имя" />
+
+  <input id="user_email" name="user[email]" size="30" type="text" placeholder="Email"/>
+
+  <input type="text" name="usercode" placeholder="код подтверждения">
+    <button id="btn-scode" name="butscode">Отправить код</button>
+
+  <input id="user_password" name="user[password]" size="30" placeholder="Пароль"
+         type="password" />
+>
+  <input id="user_password_confirmation"
+         name="user[password_confirmation]" size="30" type="password" />
+
+  <input class="btn btn-large btn-primary" name="commit" type="submit"
+         value="Create my account" />
+  <button id="btn-can" name="butcansel">Отмена</button>
+  <button id="btn-log" name="butlog">Вход</button>
+</form>
+</html>
